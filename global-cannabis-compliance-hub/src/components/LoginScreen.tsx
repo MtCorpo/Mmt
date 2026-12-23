@@ -15,7 +15,7 @@ interface LoginScreenProps {
   onCompleteAuth: (session: MmtAuthSession) => void;
 }
 
-const LOGIN_GRAPHIC_SRC = '/assets/aistudio/1797870498118_0ff01399.jpg';
+const LOGIN_GRAPHIC_SRC = './assets/aistudio/1797870498118_0ff01399.jpg';
 
 type ActiveModal =
   | null
