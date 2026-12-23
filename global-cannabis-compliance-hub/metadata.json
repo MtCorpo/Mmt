@@ -1,0 +1,6 @@
+{
+  "name": "Miro Med Therapeticus (MMT)",
+  "description": "Platforma telemedyczna, globalny rejestr regulacji konopi medycznych i rekreacyjnych, marketplace apteczno-kurierski, weryfikacja interakcji lekowych, leasing pojazdów bez odpowiedzialności platformy oraz 5-stopniowy system sankcji.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
