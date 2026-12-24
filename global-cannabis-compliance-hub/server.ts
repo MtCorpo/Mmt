@@ -870,6 +870,39 @@ async function startServer() {
   });
 
 
+
+  app.post('/api/ai/licensing-agent-chat', async (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    const agent = sanitizeText(req.body?.agent, 32).toLowerCase();
+    const message = sanitizeText(req.body?.message, 1800);
+    const context = sanitizeText(JSON.stringify(req.body?.context ?? {}), 2800);
+    const allowed = ['advertising', 'explainer', 'sales', 'legal', 'contract'];
+    if (!allowed.includes(agent) || !message) {
+      res.status(400).json({ error: 'Wybierz prawidłowego agenta i wpisz pytanie.' });
+      return;
+    }
+    const ai = getGeminiClient();
+    if (!ai) { res.status(503).json({ error: 'Klucz GEMINI_API_KEY nie jest skonfigurowany na serwerze.' }); return; }
+    const instructions: Record<string, string> = {
+      advertising: 'Jesteś agentem reklamowym MMT/MTC. Wyjaśniaj model licencyjny, formaty lokali i korzyści. Nie gwarantuj zysku, pozwoleń ani uruchomienia.',
+      explainer: 'Jesteś agentem wyjaśniającym MMT/MTC. Tłumacz proces, warianty, wymagania, etapy i płatności. Nie wymyślaj cen ani terminów.',
+      sales: 'Jesteś doradcą sprzedaży B2B MMT/MTC. Dopasuj ofertę na podstawie danych, zbieraj brakujące pola i przygotuj kartę zapytania. Nie wymyślaj cen i nie pobieraj płatności.',
+      legal: 'Jesteś agentem researchu prawnego MMT. Sprawdzaj aktualne przepisy dla wskazanej jurysdykcji, odróżniaj medyczne THC, rekreacyjne THC, CBD i konopie włókniste. Korzystaj z oficjalnych źródeł, podaj datę i linki. Nie udawaj porady prawnej ani kompletnej bazy 192 państw. Licencja nie zastępuje zezwoleń.',
+      contract: 'Jesteś agentem dokumentów MMT. Przygotowuj wyłącznie projekty z placeholderami dla brakujących danych. Oznacz dokument jako projekt do przeglądu przez prawnika. Nie twierdź, że dokument został podpisany, a płatność lub rezerwacja dokonana.'
+    };
+    try {
+      const result = await generateWithResilientGemini({
+        ai,
+        contents: 'Dane formularza (mogą być niekompletne): ' + context + '\n\nPytanie / polecenie użytkownika: ' + message,
+        systemInstruction: instructions[agent] + ' Odpowiadaj po polsku, konkretnie i zgodnie z prawem. Kontakt informacyjny MMT: mtcgrupa@hotmail.com. Nie ujawniaj danych poufnych.',
+        preferSearchGrounding: agent === 'legal'
+      });
+      res.json({ text: result.text, sources: result.sources, checkedAt: new Date().toISOString(), model: result.modelUsed, agent });
+    } catch (err: unknown) {
+      const friendly = formatFriendlyError(err); res.status(friendly.status).json({ error: friendly.message });
+    }
+  });
+
   app.post('/api/ai/procurement-sourcing', async (req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     const category = sanitizeText(req.body?.categoryLabel, 160);
