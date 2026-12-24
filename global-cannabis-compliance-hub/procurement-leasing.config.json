@@ -1,0 +1,168 @@
+{
+  "version": "1.0.0",
+  "brand": "MTC / Micro Med Therapeutics",
+  "marketplaceCategories": [
+    {
+      "id": "medical",
+      "label": "Wyposażenie medyczne",
+      "regulated": false
+    },
+    {
+      "id": "pharmacy",
+      "label": "Meble i wyposażenie aptek",
+      "regulated": false
+    },
+    {
+      "id": "cold",
+      "label": "Chłodnie i monitoring temperatury",
+      "regulated": false
+    },
+    {
+      "id": "regulated-cbd",
+      "label": "CBD / produkty konopne",
+      "regulated": true,
+      "gate": "jurisdiction_and_supplier_license_review"
+    },
+    {
+      "id": "regulated-medicine",
+      "label": "Produkty lecznicze kontrolowane",
+      "regulated": true,
+      "gate": "licensed_entities_and_product_authorization"
+    },
+    {
+      "id": "food",
+      "label": "Żywność i napoje",
+      "regulated": true,
+      "gate": "food_safety_and_local_authorizations"
+    },
+    {
+      "id": "cafe",
+      "label": "Wyposażenie gastronomii",
+      "regulated": false
+    },
+    {
+      "id": "retail",
+      "label": "Sklepy, kioski i pasaże",
+      "regulated": false
+    },
+    {
+      "id": "pack",
+      "label": "Opakowania i druk",
+      "regulated": false
+    },
+    {
+      "id": "clothes",
+      "label": "Odzież i uniformy",
+      "regulated": false
+    },
+    {
+      "id": "nfc",
+      "label": "Karty NFC i personalizacja",
+      "regulated": false
+    },
+    {
+      "id": "it",
+      "label": "IT, POS i oprogramowanie",
+      "regulated": false
+    },
+    {
+      "id": "ev",
+      "label": "Flota EV i busy",
+      "regulated": false
+    },
+    {
+      "id": "cargo",
+      "label": "Rowery cargo i skutery",
+      "regulated": false
+    },
+    {
+      "id": "warehouse",
+      "label": "Magazyny i logistyka",
+      "regulated": false
+    },
+    {
+      "id": "construction",
+      "label": "Adaptacja lokali",
+      "regulated": false
+    },
+    {
+      "id": "clean",
+      "label": "Higiena i BHP",
+      "regulated": false
+    },
+    {
+      "id": "office",
+      "label": "Biuro i wyposażenie",
+      "regulated": false
+    },
+    {
+      "id": "custom",
+      "label": "Produkcja na zamówienie",
+      "regulated": false
+    }
+  ],
+  "agents": {
+    "procurement": {
+      "endpoint": "/api/ai/procurement-sourcing",
+      "capabilities": [
+        "manufacturer_search",
+        "wholesaler_search",
+        "distributor_search",
+        "OEM_private_label",
+        "supplier_shortlists",
+        "RFQ_drafting",
+        "MOQ_and_lead_time_comparison"
+      ],
+      "actionsRequireAdminApproval": [
+        "send_RFQ",
+        "place_order",
+        "sign_supplier_contract"
+      ]
+    },
+    "leasing": {
+      "endpoint": "/api/ai/leasing-offers",
+      "capabilities": [
+        "lessor_search",
+        "public_offer_comparison",
+        "vehicle_and_equipment_leasing",
+        "lease_request_drafting"
+      ],
+      "actionsRequireAdminApproval": [
+        "submit_finance_application",
+        "accept_offer",
+        "sign_lease"
+      ]
+    },
+    "licensingChat": {
+      "endpoint": "/api/ai/licensing-agent-chat",
+      "agents": [
+        "advertising",
+        "explainer",
+        "sales",
+        "legal",
+        "contract"
+      ],
+      "legalAgentUsesGroundedSearch": true
+    }
+  },
+  "compliance": {
+    "defaultStatus": "REQUIRES_REVIEW",
+    "regulatedGoodsRequireSupplierAndBuyerLicenseChecks": true,
+    "blockOrderUntilComplianceApproval": true,
+    "noAutomaticOrders": true,
+    "noAutomaticFinancialApplications": true
+  },
+  "exports": [
+    "markdown_RFQ",
+    "markdown_lease_request",
+    "AI_research_report"
+  ],
+  "integrations": {
+    "AI": "Gemini server-side; requires GEMINI_API_KEY",
+    "webResearch": "Google Search grounding via Gemini",
+    "database": "not_connected",
+    "emailDispatch": "not_connected",
+    "payments": "planned_later",
+    "electronicSignature": "planned_later"
+  }
+}

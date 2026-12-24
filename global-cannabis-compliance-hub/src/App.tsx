@@ -40,6 +40,8 @@ import { GlobalTravelAiView } from './components/GlobalTravelAiView';
 import { LawsAndResolutionsView } from './components/LawsAndResolutionsView';
 import { LeasingView } from './components/LeasingView';
 import { LicensingGlobalView } from './components/LicensingGlobalView';
+import { LicensingAgentsView } from './components/LicensingAgentsView';
+import { ProcurementLeasingHub } from './components/ProcurementLeasingHub';
 import { LoginScreen, type MmtAuthSession } from './components/LoginScreen';
 import { MarketplaceView } from './components/MarketplaceView';
 import { SanctionsView } from './components/SanctionsView';
@@ -1260,6 +1262,7 @@ export function App() {
             )}
 
             {activeTab === 'LEASING_COMPLIANCE' && (
+              <>
               <LeasingView
                 title={t.viewHeaders.leasingTitle}
                 activeCountry={effectiveCountry}
@@ -1272,6 +1275,8 @@ export function App() {
                 onOpenSanctions={() => setActiveTab('SANCTIONS')}
                 onNotify={(msg) => setToast(msg)}
               />
+              <ProcurementLeasingHub />
+              </>
             )}
 
             {currency !== 'PLN' &&
@@ -1357,6 +1362,7 @@ export function App() {
               )}
 
               {activeTab === 'MARKETPLACE_LOGISTICS' && (
+                <>
                 <MarketplaceView
                   title={t.viewHeaders.marketplaceTitle}
                   activeCountry={effectiveCountry}
@@ -1370,6 +1376,8 @@ export function App() {
                   onAssignCourierToErx={handleAssignCourierToErx}
                   onNotify={(msg) => setToast(msg)}
                 />
+                <ProcurementLeasingHub />
+                </>
               )}
 
               {activeTab === 'AI_CLINICAL' && (
@@ -1398,6 +1406,7 @@ export function App() {
               )}
 
               {activeTab === 'LICENSING_GLOBAL' && (
+                <>
                 <LicensingGlobalView
                   title={t.viewHeaders.licensingTitle}
                   activeCountry={effectiveCountry}
@@ -1408,6 +1417,10 @@ export function App() {
                   onIssueDigitalLicense={(lic) => setDigitalLicenses((prev) => [lic, ...prev])}
                   onNotify={(msg) => setToast(msg)}
                 />
+                <div className="mt-6 border-t border-[#194E54] pt-6">
+                  <LicensingAgentsView />
+                </div>
+                </>
               )}
 
               {activeTab === 'SANCTIONS' && (

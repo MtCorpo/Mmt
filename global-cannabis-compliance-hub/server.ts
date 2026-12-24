@@ -869,6 +869,113 @@ async function startServer() {
     }
   });
 
+
+
+  app.post('/api/ai/licensing-agent-chat', async (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    const agent = sanitizeText(req.body?.agent, 32).toLowerCase();
+    const message = sanitizeText(req.body?.message, 1800);
+    const context = sanitizeText(JSON.stringify(req.body?.context ?? {}), 2800);
+    const allowed = ['advertising', 'explainer', 'sales', 'legal', 'contract'];
+    if (!allowed.includes(agent) || !message) {
+      res.status(400).json({ error: 'Wybierz prawidłowego agenta i wpisz pytanie.' });
+      return;
+    }
+    const ai = getGeminiClient();
+    if (!ai) { res.status(503).json({ error: 'Klucz GEMINI_API_KEY nie jest skonfigurowany na serwerze.' }); return; }
+    const instructions: Record<string, string> = {
+      advertising: 'Jesteś agentem reklamowym MMT/MTC. Wyjaśniaj model licencyjny, formaty lokali i korzyści. Nie gwarantuj zysku, pozwoleń ani uruchomienia.',
+      explainer: 'Jesteś agentem wyjaśniającym MMT/MTC. Tłumacz proces, warianty, wymagania, etapy i płatności. Nie wymyślaj cen ani terminów.',
+      sales: 'Jesteś doradcą sprzedaży B2B MMT/MTC. Dopasuj ofertę na podstawie danych, zbieraj brakujące pola i przygotuj kartę zapytania. Nie wymyślaj cen i nie pobieraj płatności.',
+      legal: 'Jesteś agentem researchu prawnego MMT. Sprawdzaj aktualne przepisy dla wskazanej jurysdykcji, odróżniaj medyczne THC, rekreacyjne THC, CBD i konopie włókniste. Korzystaj z oficjalnych źródeł, podaj datę i linki. Nie udawaj porady prawnej ani kompletnej bazy 192 państw. Licencja nie zastępuje zezwoleń.',
+      contract: 'Jesteś agentem dokumentów MMT. Przygotowuj wyłącznie projekty z placeholderami dla brakujących danych. Oznacz dokument jako projekt do przeglądu przez prawnika. Nie twierdź, że dokument został podpisany, a płatność lub rezerwacja dokonana.'
+    };
+    try {
+      const result = await generateWithResilientGemini({
+        ai,
+        contents: 'Dane formularza (mogą być niekompletne): ' + context + '\n\nPytanie / polecenie użytkownika: ' + message,
+        systemInstruction: instructions[agent] + ' Odpowiadaj po polsku, konkretnie i zgodnie z prawem. Kontakt informacyjny MMT: mtcgrupa@hotmail.com. Nie ujawniaj danych poufnych.',
+        preferSearchGrounding: agent === 'legal'
+      });
+      res.json({ text: result.text, sources: result.sources, checkedAt: new Date().toISOString(), model: result.modelUsed, agent });
+    } catch (err: unknown) {
+      const friendly = formatFriendlyError(err); res.status(friendly.status).json({ error: friendly.message });
+    }
+  });
+
+  app.post('/api/ai/procurement-sourcing', async (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    const category = sanitizeText(req.body?.categoryLabel, 160);
+    const categoryId = sanitizeText(req.body?.categoryId, 80);
+    const query = sanitizeText(req.body?.query, 240);
+    const country = normalizeCountryInput(sanitizeText(req.body?.country, 100)) || 'Polska';
+    const city = sanitizeText(req.body?.city, 100);
+    const quantity = sanitizeText(req.body?.quantity, 100);
+    const budget = sanitizeText(req.body?.budget, 100);
+    const specifications = sanitizeText(req.body?.specifications, 700);
+    const stockMode = sanitizeText(req.body?.stockMode, 100);
+    const manufacturerPreference = sanitizeText(req.body?.manufacturerPreference, 120);
+    if (!query) { res.status(400).json({ error: 'Podaj nazwę produktu lub zapotrzebowanie.' }); return; }
+    const ai = getGeminiClient();
+    if (!ai) { res.status(503).json({ error: 'Klucz GEMINI_API_KEY nie jest skonfigurowany na serwerze.' }); return; }
+    const regulated = /regulated|cbd|cannabis|pharma|medicine|thc/i.test(categoryId);
+    try {
+      const prompt = [
+        'Przygotuj praktyczne rozeznanie dostawców dla platformy MMT / MTC.',
+        'Kategoria: ' + category + '. Produkt: ' + query + '. Lokalizacja dostawy: ' + (city ? city + ', ' : '') + country + '.',
+        'Ilość: ' + (quantity || 'do ustalenia') + '. Budżet: ' + (budget || 'prośba o ofertę') + '.',
+        'Wariant: ' + (stockMode || 'standard') + '. Preferowany typ: ' + (manufacturerPreference || 'producent, hurtownia lub dystrybutor') + '.',
+        'Specyfikacja: ' + (specifications || 'do uzgodnienia') + '.',
+        'Użyj wyszukiwania internetowego i podaj realne firmy, oficjalne strony, rodzaj dostawcy, lokalizację, zakres produktów oraz publiczne kanały kontaktu. Nie wymyślaj firm, cen, stanów magazynowych, certyfikatów ani danych kontaktowych.',
+        'Rozdziel: (A) producenci/OEM, (B) hurtownie, (C) dystrybutorzy. Dodaj porównanie, listę pytań zakupowych (MOQ, próbki, terminy, Incoterms, certyfikaty, gwarancja, personalizacja) oraz gotową treść zapytania ofertowego.',
+        regulated ? 'Kategoria może obejmować produkty regulowane. Nie instruuj w zakresie nielegalnego pozyskania ani dystrybucji. Nie podawaj ofert zakupu kontrolowanych substancji. Ogranicz się do legalnych podmiotów, wymogów licencyjnych, jakości i compliance; wymagaj weryfikacji licencji i prawa przed transakcją.' : 'Weryfikuj jakość, gwarancję, zgodność CE/ISO lub inne wymagane certyfikaty odpowiednie dla kategorii.',
+        'Odpowiedz po polsku, w zwięzłej strukturze. Oznacz, co wymaga potwierdzenia u dostawcy.'
+      ].join('\n');
+      const result = await generateWithResilientGemini({
+        ai, contents: prompt,
+        systemInstruction: 'Jesteś agentem sourcingu B2B MTC / Micro Med Therapeutics. Wyszukujesz rzeczywistych producentów, hurtownie i dystrybutorów, przygotowujesz shortlisty i RFQ. Nie składasz zamówień ani nie kontaktujesz się z firmami. Nie zmyślaj źródeł.',
+        preferSearchGrounding: true
+      });
+      res.json({ text: result.text, sources: result.sources, checkedAt: new Date().toISOString(), model: result.modelUsed, categoryId });
+    } catch (err: unknown) {
+      const friendly = formatFriendlyError(err); res.status(friendly.status).json({ error: friendly.message });
+    }
+  });
+
+  app.post('/api/ai/leasing-offers', async (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    const assetType = sanitizeText(req.body?.assetType, 140);
+    const assetValue = sanitizeText(req.body?.assetValue, 100);
+    const country = normalizeCountryInput(sanitizeText(req.body?.country, 100)) || 'Polska';
+    const city = sanitizeText(req.body?.city, 100);
+    const downPaymentPct = sanitizeText(req.body?.downPaymentPct, 4);
+    const termMonths = sanitizeText(req.body?.termMonths, 4);
+    const annualKm = sanitizeText(req.body?.annualKm, 12);
+    const purpose = sanitizeText(req.body?.purpose, 180);
+    if (!assetType) { res.status(400).json({ error: 'Wybierz przedmiot leasingu.' }); return; }
+    const ai = getGeminiClient();
+    if (!ai) { res.status(503).json({ error: 'Klucz GEMINI_API_KEY nie jest skonfigurowany na serwerze.' }); return; }
+    try {
+      const prompt = [
+        'Znajdź aktualne, publicznie dostępne oferty i finansujących dla: ' + assetType + '.',
+        'Kraj/miasto: ' + country + (city ? ' / ' + city : '') + '. Wartość netto: ' + (assetValue || 'do wyceny') + '.',
+        'Wpłata początkowa: ' + (downPaymentPct || 'do porównania') + '%. Okres: ' + (termMonths || 'do porównania') + ' miesięcy. Roczny przebieg: ' + (annualKm || 'nie dotyczy') + ' km. Cel: ' + (purpose || 'działalność gospodarcza') + '.',
+        'Wyszukaj realne banki, firmy leasingowe, producentów z finansowaniem i brokerów działających w danym kraju. Podaj oficjalne linki do stron ofertowych, rodzaj finansującego, obsługiwane aktywa oraz wymagane dokumenty, jeśli są publicznie opisane.',
+        'Porównaj jawne warianty leasingu operacyjnego i finansowego, opłatę wstępną, okres, wykup, ubezpieczenie, serwis, limity, opłaty dodatkowe i kryteria oceny. Nie wymyślaj rat ani oprocentowania bez wiarygodnych danych.',
+        'Przygotuj projekt zapytania do 3–5 finansujących. Nie wysyłaj go. Nie twierdź, że klient uzyska finansowanie. Decyzję podejmuje finansujący po ocenie dokumentów.',
+        'Odpowiedz po polsku, rozdziel fakty, szacunki i kwestie wymagające indywidualnej oferty.'
+      ].join('\n');
+      const result = await generateWithResilientGemini({
+        ai, contents: prompt,
+        systemInstruction: 'Jesteś agentem ofert leasingowych B2B w MTC. Wyszukujesz finansujących, porównujesz jawne warunki i przygotowujesz zapytania. Nie składasz wniosków, nie gwarantujesz decyzji ani nie podpisujesz umów.',
+        preferSearchGrounding: true
+      });
+      res.json({ text: result.text, sources: result.sources, checkedAt: new Date().toISOString(), model: result.modelUsed });
+    } catch (err: unknown) {
+      const friendly = formatFriendlyError(err); res.status(friendly.status).json({ error: friendly.message });
+    }
+  });
+
   // Dev Vite middleware vs. production static files
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
