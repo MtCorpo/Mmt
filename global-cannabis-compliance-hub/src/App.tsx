@@ -41,6 +41,7 @@ import { LawsAndResolutionsView } from './components/LawsAndResolutionsView';
 import { LeasingView } from './components/LeasingView';
 import { LicensingGlobalView } from './components/LicensingGlobalView';
 import { LicensingAgentsView } from './components/LicensingAgentsView';
+import { ProcurementLeasingHub } from './components/ProcurementLeasingHub';
 import { LoginScreen, type MmtAuthSession } from './components/LoginScreen';
 import { MarketplaceView } from './components/MarketplaceView';
 import { SanctionsView } from './components/SanctionsView';
@@ -1273,6 +1274,7 @@ export function App() {
                 onOpenSanctions={() => setActiveTab('SANCTIONS')}
                 onNotify={(msg) => setToast(msg)}
               />
+              <ProcurementLeasingHub />
             )}
 
             {currency !== 'PLN' &&
@@ -1371,6 +1373,7 @@ export function App() {
                   onAssignCourierToErx={handleAssignCourierToErx}
                   onNotify={(msg) => setToast(msg)}
                 />
+                <ProcurementLeasingHub />
               )}
 
               {activeTab === 'AI_CLINICAL' && (
