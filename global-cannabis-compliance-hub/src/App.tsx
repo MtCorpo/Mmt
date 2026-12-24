@@ -1262,6 +1262,7 @@ export function App() {
             )}
 
             {activeTab === 'LEASING_COMPLIANCE' && (
+              <>
               <LeasingView
                 title={t.viewHeaders.leasingTitle}
                 activeCountry={effectiveCountry}
@@ -1275,6 +1276,7 @@ export function App() {
                 onNotify={(msg) => setToast(msg)}
               />
               <ProcurementLeasingHub />
+              </>
             )}
 
             {currency !== 'PLN' &&
@@ -1360,6 +1362,7 @@ export function App() {
               )}
 
               {activeTab === 'MARKETPLACE_LOGISTICS' && (
+                <>
                 <MarketplaceView
                   title={t.viewHeaders.marketplaceTitle}
                   activeCountry={effectiveCountry}
@@ -1374,6 +1377,7 @@ export function App() {
                   onNotify={(msg) => setToast(msg)}
                 />
                 <ProcurementLeasingHub />
+                </>
               )}
 
               {activeTab === 'AI_CLINICAL' && (
@@ -1402,6 +1406,7 @@ export function App() {
               )}
 
               {activeTab === 'LICENSING_GLOBAL' && (
+                <>
                 <LicensingGlobalView
                   title={t.viewHeaders.licensingTitle}
                   activeCountry={effectiveCountry}
@@ -1415,6 +1420,7 @@ export function App() {
                 <div className="mt-6 border-t border-[#194E54] pt-6">
                   <LicensingAgentsView />
                 </div>
+                </>
               )}
 
               {activeTab === 'SANCTIONS' && (
