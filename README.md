@@ -1,63 +1,68 @@
-# Micro Med Therapeutics (MMT) — Digital Architecture & Notice
+# Micro Med Therapeutics (MMT)
 
-**Operator:** Daniel Leśniak (`MTC Grupa` — jednoosobowa działalność nierejestrowana w fazie wdrażania)  
-**Kontakt główny:** `mtcgrupa@hotmail.com`  
-**Zakres:** Platforma cyfrowa dla działów **medycyna, aptekarstwo, pielęgniarstwo i opieka** (192 jurysdykcje — model licencyjno-projektowy i pośrednictwo).
+**MMT** to cyfrowa platforma informacyjna i system projektów licencyjnych rozwijany w ekosystemie MTC. Łączy katalog koncepcji biznesowych, narzędzia do przygotowywania ofert, informacje o wymaganiach prawnych oraz moduły współpracy z partnerami z obszaru medycyny, farmacji, opieki i rynku produktów CBD.
 
-## Opis funkcji MMT
-- **Katalog projektów i licencji:** Gotowe koncepcje punktów CBD/med-vape, stref konsumpcji medycznej (zgodnie z prawem lokalnym; w Polsce sprzedaż THC wyłącznie przez apteki na e-receptę), partnerstwa aptecznego oraz moduł analizy pod zabudowę deweloperską.
-- **Strefy radiolokacyjne (anty-kanibalizm):** Ograniczenie liczby licencji w danym obszarze po osiągnięciu limitu.
-- **Globalna baza medyczno-pielęgniarsko-opiekuńcza:** Auto-lokalizacja specjalistów, weryfikacja uprawnień, pakiety i zniżki dla seniorów 60+ po ankiecie.
-- **Logistyka i marketplace zaopatrzeniowy:** Kalkulatory kurierskie (Standard / Medyczny podwyższonego ryzyka), partnerstwa z globalnymi producentami, model bez magazynowania i z naciskiem na zeroemisyjność.
-- **Cyfrowe umowy i blokada auto-płatności:** Uproszczone umowy z sumą kontrolną SHA-256; płatności wymagają ręcznej weryfikacji właściciela.
+## Główna oferta licencyjna
 
-## Struktura działania (skrót)
-1. Wybór modułu / licencji i sprawdzenie dostępności strefy.
-2. Cyfrowe zawarcie umowy (pełna odpowiedzialność za koncesje, zezwolenia i zgodność z prawem po stronie licencjobiorcy/partnera).
-3. Integracja rozliczeń (split payment / escrow) i realizacja usług lub dostaw.
+### Punkty CBD w centrach handlowych
 
-## Zastrzeżenie prawne i własność intelektualna
-Wszystkie prawa do koncepcji technologicznej, architektury systemu, struktur danych, kalkulatorów, logiki stref radiolokacyjnych, opisów projektów oraz kodów źródłowych w tym repozytorium są zastrzeżone przez **Daniela Leśniaka (`MTC Grupa`)**, o ile wyraźnie nie wskazano inaczej.
+MMT rozwija pakiety koncepcyjne dla:
+- wysp handlowych w pasażach galerii;
+- kiosków i modułowych punktów sprzedaży;
+- małych lokali usługowo-handlowych;
+- punktów informacyjno-edukacyjnych w zakresie dozwolonym prawem.
 
-- **Zakaz kopiowania i komercyjnego użycia bez licencji:** Kopiowanie, modyfikowanie, wdrażanie lub odsprzedaż całości albo części rozwiązania bez pisemnej/cyfrowej umowy licencyjnej jest zabronione.
-- **Brak gwarancji administracyjnych:** Repozytorium ma charakter informacyjno-koncepcyjny. Uzyskanie koncesji, zezwoleń farmaceutycznych, sanitarnych, budowlanych oraz zgodność z prawem lokalnym spoczywa wyłącznie na podmiocie wdrażającym.
-- **Bezpieczeństwo danych:** W publicznych plikach repozytorium nie publikuje się numerów kart, kodów PIN/OTP, numerów PESEL ani prywatnych adresów korespondencyjnych.
+Zakres konkretnej licencji może obejmować uzgodnione prawa do marki i materiałów, koncepcję punktu, standard ekspozycji, dokumentację operacyjną, dostęp do narzędzi cyfrowych, szkolenie i wsparcie wdrożeniowe. Każdy element musi być wyraźnie wskazany w indywidualnej umowie.
 
-<img width="756" height="1344" alt="6102" src="https://github.com/user-attachments/assets/f521a9ce-5046-4a5b-a636-b461154a01bf" />
-Micro Med Therapeutics (MMT) to międzynarodowa platforma cyfrowa i model licencyjny (część ekosystemu MTC Grupa), łączący sektory medycyny, aptekarstwa, pielęgniarstwa i opieki 60+ w 192 jurysdykcjach.
-System działa bez własnych magazynów i lokali (model 0 zł na start, zeroemisyjna logistyka) i zapewnia:
- * Gotowe projekty licencyjne: punkty CBD/med-vape, strefy konsumpcji medycznej (w Polsce THC wyłącznie w aptekach na e-receptę), partnerstwo apteczne oraz analizy pod nowe inwestycje deweloperskie z radiolokacyjną ochroną stref (zero autokanibalizmu).
- * Globalną bazę specjalistów i opiekę 60+: auto-lokalizację lekarzy, pielęgniarek i opiekunów, pakiety abonamentowe ze zniżkami po ankiecie medyczno-materialnej oraz priorytetową logistykę kurierską.
- * Bezpieczne transakcje: przejrzysty podział płatności (split), uproszczone umowy cyfrowe z hashem SHA-256 (pełna odpowiedzialność za koncesje po stronie licencjobiorcy) oraz blokadę automatycznych płatności.
-Wersja jednozdaniowa (do pola „About” na GitHubie):
-> Micro Med Therapeutics (MMT) — platforma cyfrowa i system licencyjny MTC Grupa dla medycyny, aptekarstwa, pielęgniarstwa i opieki 60+ (192 jurysdykcje, radiolokacja stref, umowy SHA-256, zeroemisyjna logistyka).
->
-> COPYRIGHT (C) 2026 Daniel Leśniak (MTC Grupa). ALL RIGHTS RESERVED.
+### Pozostałe moduły platformy
 
-Projekt: Micro Med Therapeutics (MMT)
-Konto / przestrzeń: mtcjodgn (MTC Grupa)
-Kontakt: mtcgrupa@hotmail.com
+- **Katalog projektów i partnerstw** — prezentacja koncepcji, zakresów współpracy i zapytań licencyjnych.
+- **Analiza lokalizacji** — porównywanie lokalizacji i planowanie zasięgów, z uwzględnieniem ryzyka nakładania się punktów.
+- **Marketplace i zaopatrzenie** — koncepcja kojarzenia partnerów, producentów i dostawców; dostępność produktów oraz warunki współpracy wymagają potwierdzenia.
+- **Informacje prawne** — baza zagadnień regulacyjnych dla wybranych krajów i kategorii produktów, rozwijana etapami i wymagająca bieżącej weryfikacji.
+- **Medycyna i opieka** — kierunek rozwoju platformy obejmujący informacje o usługach i współpracy ze zweryfikowanymi podmiotami.
 
-Niniejszy dokument stanowi publiczne zastrzeżenie praw do:
-- aplikacji i jej modułów (medycyna, aptekarstwo, pielęgniarstwo, opieka 60+),
-- struktury działania i mechanizmów anty-kanibalizmu (strefy radiolokacyjne),
-- projektów licencyjnych oraz koncepcji integracji z zabudową deweloperską,
-- rozwiązań technologicznych (kalkulatory, podział płatności, umowy cyfrowe SHA-256).
+## Indywidualna wycena
 
-Udostępnienie opisu w repozytorium publicznym nie oznacza przeniesienia praw autorskich
-ani udzielenia licencji na użytek komercyjny.
+MMT nie publikuje niezatwierdzonych ani pozornie stałych cen. Każda oferta jest przygotowywana na podstawie lokalizacji, formatu punktu, metrażu i zakresu świadczeń.
 
-Micro Med Therapeutics (MMT) to międzynarodowa platforma cyfrowa i model licencyjny (część ekosystemu MTC Grupa), łączący sektory medycyny, aptekarstwa, pielęgniarstwa i opieki 60+ w 192 jurysdykcjach.
-System działa bez własnych magazynów i lokali (model 0 zł na start, zeroemisyjna logistyka) i zapewnia:
- * Gotowe projekty licencyjne: punkty CBD/med-vape, strefy konsumpcji medycznej (w Polsce THC wyłącznie w aptekach na e-receptę), partnerstwo apteczne oraz analizy pod nowe inwestycje deweloperskie z radiolokacyjną ochroną stref (zero autokanibalizmu).
- * Globalną bazę specjalistów i opiekę 60+: auto-lokalizację lekarzy, pielęgniarek i opiekunów, pakiety abonamentowe ze zniżkami po ankiecie medyczno-materialnej oraz priorytetową logistykę kurierską.
- * Bezpieczne transakcje: przejrzysty podział płatności (split), uproszczone umowy cyfrowe z hashem SHA-256 (pełna odpowiedzialność za koncesje po stronie licencjobiorcy) oraz blokadę automatycznych płatności.
-Wersja jednozdaniowa (do pola „About” na GitHubie):
-> Micro Med Therapeutics (MMT) — platforma cyfrowa i system licencyjny MTC Grupa dla medycyny, aptekarstwa, pielęgniarstwa i opieki 60+ (192 jurysdykcje, radiolokacja stref, umowy SHA-256, zeroemisyjna logistyka).
->
+Wycena może rozdzielać:
+1. opłatę licencyjną;
+2. projekt i adaptację punktu;
+3. wdrożenie oraz szkolenie;
+4. abonament za narzędzia i wsparcie;
+5. wyposażenie, transport i montaż;
+6. opcjonalne usługi dodatkowe.
 
-## Aktualizacja: licencje CBD w pasażach centrów handlowych
+Czynsz, kaucja, opłaty centrum handlowego, media, prace budowlane, podatki i kapitał obrotowy powinny być wykazywane oddzielnie. Kwoty, podatki i warunki płatności wymagają zatwierdzenia w konkretnej ofercie i umowie.
 
-Dodano koncepcję oferty dla wysp handlowych, kiosków modułowych i małych lokali w galeriach. Dokument opisuje zakres pakietu licencyjnego, składniki wyceny, dane wymagane do przygotowania oferty oraz checklistę zgodności. Ceny pozostają indywidualne i nie są publikowane jako zatwierdzony cennik, dopóki operator ich nie potwierdzi.
+## Proces współpracy
 
-Szczegóły: [Licencje CBD — pasaże centrów handlowych](global-cannabis-compliance-hub/docs/licencje-cbd-pasaze-centra-handlowe.md).
+1. Wysłanie zapytania z krajem, miastem, lokalizacją, formatem i planowanym metrażem.
+2. Wstępna analiza lokalizacji oraz zakresu projektu.
+3. Weryfikacja prawna kategorii produktów i wymagań dla danego miejsca.
+4. Przygotowanie indywidualnej wyceny i projektu umowy.
+5. Uzgodnienie warunków, podpisanie dokumentów i realizacja wyłącznie po spełnieniu wymaganych warunków.
+
+## Zgodność z prawem
+
+- Licencja MMT nie jest koncesją, zezwoleniem ani zgodą na prowadzenie działalności regulowanej.
+- Przed uruchomieniem punktu trzeba zweryfikować przepisy dotyczące produktów, składu, oznakowania, reklamy, sprzedaży, wieku nabywców, importu, transportu i wymaganych zezwoleń.
+- Nie należy przedstawiać produktów CBD jako leków ani przypisywać im właściwości leczniczych bez odpowiedniej podstawy prawnej.
+- Produkty zawierające THC i produkty lecznicze podlegają odrębnym regulacjom; nie wolno zakładać, że mogą być sprzedawane w zwykłym punkcie CBD.
+- W przypadku galerii wymagana jest także akceptacja zarządcy oraz zgodność z umową najmu, regulaminem obiektu, wymogami technicznymi i przeciwpożarowymi.
+- Status prawny każdej lokalizacji i kategorii produktów należy oznaczać jako wymagający weryfikacji do czasu potwierdzenia w aktualnych, właściwych źródłach.
+
+## Status i przejrzystość
+
+MMT jest rozwijanym projektem platformy i modelem współpracy licencyjnej. Opisy koncepcji nie stanowią potwierdzenia zawartych partnerstw, dostępności lokali, zatwierdzenia produktów, uzyskania zezwoleń ani gwarancji przychodów lub zwrotu inwestycji. Ceny i zakres świadczeń stają się wiążące wyłącznie po zatwierdzeniu i zawarciu odpowiedniej umowy.
+
+## Dokumentacja
+
+- [Licencje CBD — pasaże centrów handlowych](global-cannabis-compliance-hub/docs/licencje-cbd-pasaze-centra-handlowe.md)
+- [Pakiet agentów, banerów i formularza](global-cannabis-compliance-hub/docs/licensing-agents-and-banner-prompts.md)
+- [Marketplace, zaopatrzenie i leasing](global-cannabis-compliance-hub/docs/procurement-marketplace-leasing-agents.md)
+
+---
+
+**Micro Med Therapeutics (MMT) — platforma cyfrowa i system projektów licencyjnych dla punktów CBD, partnerstw oraz usług z obszaru medycyny i opieki.**
