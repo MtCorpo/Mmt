@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, EyeOff, KeyRound, Mail, UserPlus, X } from 'lucide-react';
+import { CheckCircle2, EyeOff, KeyRound, Mail, MessageCircle, UserPlus, X } from 'lucide-react';
 import type { UserRole } from '../types/mmt';
 
 export interface MmtAuthSession {
   mode: 'AUTHENTICATED' | 'GUEST' | 'SOCIAL';
-  provider?: 'Facebook' | 'WhatsApp' | 'X';
+  provider?: 'Google' | 'Facebook' | 'WhatsApp' | 'X';
   displayName: string;
   identifier: string;
   role: UserRole;
@@ -21,7 +21,7 @@ type ActiveModal =
   | null
   | { kind: 'FORGOT_PASSWORD' }
   | { kind: 'REGISTER' }
-  | { kind: 'SOCIAL'; provider: 'Facebook' | 'WhatsApp' | 'X' };
+  | { kind: 'SOCIAL'; provider: 'Google' | 'Facebook' | 'WhatsApp' | 'X' };
 
 export const LoginScreen: React.FC<LoginScreenProps> = ({ onCompleteAuth }) => {
   const [identifier, setIdentifier] = useState('');
@@ -117,7 +117,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onCompleteAuth }) => {
     });
   };
 
-  const handleSocialConfirm = (provider: 'Facebook' | 'WhatsApp' | 'X') => {
+  const handleSocialConfirm = (provider: 'Google' | 'Facebook' | 'WhatsApp' | 'X') => {
     const cleanHandle = socialHandle.trim() || `Konto ${provider}`;
     onCompleteAuth({
       mode: 'SOCIAL',
@@ -274,56 +274,35 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onCompleteAuth }) => {
             }}
           />
 
-          {/* Social tile: Facebook */}
-          <button
-            type="button"
-            onClick={() => {
-              setSocialHandle('');
-              setActiveModal({ kind: 'SOCIAL', provider: 'Facebook' });
-            }}
-            aria-label="Połącz przez Facebook"
-            className="absolute rounded-[10px] transition-all hover:bg-white/10 active:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2EE6A6]"
-            style={{
-              left: '18.0%',
-              top: '86.45%',
-              width: '20.1%',
-              height: '5.1%',
-            }}
-          />
-
-          {/* Social tile: WhatsApp */}
-          <button
-            type="button"
-            onClick={() => {
-              setSocialHandle('');
-              setActiveModal({ kind: 'SOCIAL', provider: 'WhatsApp' });
-            }}
-            aria-label="Połącz przez WhatsApp"
-            className="absolute rounded-[10px] transition-all hover:bg-white/10 active:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2EE6A6]"
-            style={{
-              left: '40.4%',
-              top: '86.45%',
-              width: '20.2%',
-              height: '5.1%',
-            }}
-          />
-
-          {/* Social tile: X */}
-          <button
-            type="button"
-            onClick={() => {
-              setSocialHandle('');
-              setActiveModal({ kind: 'SOCIAL', provider: 'X' });
-            }}
-            aria-label="Połącz przez X"
-            className="absolute rounded-[10px] transition-all hover:bg-white/10 active:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2EE6A6]"
-            style={{
-              left: '62.9%',
-              top: '86.45%',
-              width: '20.1%',
-              height: '5.1%',
-            }}
-          />
+          {/* Social login shortcuts — keep the existing session callback and modal flow. */}
+          {([
+            { provider: 'Google' as const, label: 'Google', mark: 'G' },
+            { provider: 'Facebook' as const, label: 'Facebook', mark: 'f' },
+            { provider: 'WhatsApp' as const, label: 'WhatsApp', mark: 'W' },
+            { provider: 'X' as const, label: 'X', mark: '𝕏' },
+          ]).map((item, index) => (
+            <button
+              key={item.provider}
+              type="button"
+              onClick={() => {
+                setSocialHandle('');
+                setActiveModal({ kind: 'SOCIAL', provider: item.provider });
+              }}
+              aria-label={`Połącz przez ${item.label}`}
+              className="absolute flex flex-col items-center justify-center gap-1 rounded-xl border border-[#2EE6A6]/30 bg-[#071b18]/75 text-[#ECF9F6] shadow-lg backdrop-blur-sm transition-all hover:border-[#2EE6A6] hover:bg-[#123b33]/95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2EE6A6]"
+              style={{
+                left: `${8.5 + index * 21.2}%`,
+                top: '85.8%',
+                width: '19.5%',
+                height: '6.1%',
+              }}
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#153c35] text-sm font-black text-[#54efbd]">
+                {item.provider === 'WhatsApp' ? <MessageCircle className="h-4 w-4" /> : item.mark}
+              </span>
+              <span className="text-[clamp(7px,1.15vw,11px)] font-semibold leading-none">{item.label}</span>
+            </button>
+          ))}
 
           {/* Zarejestruj się */}
           <button
@@ -539,8 +518,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onCompleteAuth }) => {
 
             <h2 className="text-base font-bold">Połącz przez {activeModal.provider}</h2>
             <p className="mt-1.5 text-xs text-[#9EC2BD]">
-              Potwierdź nazwę lub numer identyfikatora {activeModal.provider}, aby przejść do
-              portalu MMT.
+              Wybierz identyfikator konta {activeModal.provider}, aby kontynuować obecny przepływ logowania MMT.
             </p>
             <input
               type="text"
@@ -549,7 +527,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onCompleteAuth }) => {
               placeholder={
                 activeModal.provider === 'WhatsApp'
                   ? 'np. +48 600 000 000'
-                  : `np. @uzytkownik_${activeModal.provider.toLowerCase()}`
+                  : activeModal.provider === 'Google'
+                    ? 'np. nazwa konta Google'
+                    : `np. @uzytkownik_${activeModal.provider.toLowerCase()}`
               }
               className="mt-3 w-full rounded-lg border border-[#1E524D] bg-[#132322] px-3 py-2 text-xs text-[#ECF9F6] placeholder-[#6F9A95] focus:border-[#2EE6A6] focus:outline-none"
             />
