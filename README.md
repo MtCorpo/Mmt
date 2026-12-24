@@ -54,5 +54,10 @@ System działa bez własnych magazynów i lokali (model 0 zł na start, zeroemis
  * Bezpieczne transakcje: przejrzysty podział płatności (split), uproszczone umowy cyfrowe z hashem SHA-256 (pełna odpowiedzialność za koncesje po stronie licencjobiorcy) oraz blokadę automatycznych płatności.
 Wersja jednozdaniowa (do pola „About” na GitHubie):
 > Micro Med Therapeutics (MMT) — platforma cyfrowa i system licencyjny MTC Grupa dla medycyny, aptekarstwa, pielęgniarstwa i opieki 60+ (192 jurysdykcje, radiolokacja stref, umowy SHA-256, zeroemisyjna logistyka).
-> 
+>
 
+## Aktualizacja: licencje CBD w pasażach centrów handlowych
+
+Dodano koncepcję oferty dla wysp handlowych, kiosków modułowych i małych lokali w galeriach. Dokument opisuje zakres pakietu licencyjnego, składniki wyceny, dane wymagane do przygotowania oferty oraz checklistę zgodności. Ceny pozostają indywidualne i nie są publikowane jako zatwierdzony cennik, dopóki operator ich nie potwierdzi.
+
+Szczegóły: [Licencje CBD — pasaże centrów handlowych](global-cannabis-compliance-hub/docs/licencje-cbd-pasaze-centra-handlowe.md).
