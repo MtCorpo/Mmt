@@ -518,8 +518,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onCompleteAuth }) => {
 
             <h2 className="text-base font-bold">Połącz przez {activeModal.provider}</h2>
             <p className="mt-1.5 text-xs text-[#9EC2BD]">
-              Potwierdź nazwę lub numer identyfikatora {activeModal.provider}, aby przejść do
-              portalu MMT.
+              Wybierz identyfikator konta {activeModal.provider}, aby kontynuować obecny przepływ logowania MMT.
             </p>
             <input
               type="text"
@@ -528,7 +527,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onCompleteAuth }) => {
               placeholder={
                 activeModal.provider === 'WhatsApp'
                   ? 'np. +48 600 000 000'
-                  : `np. @uzytkownik_${activeModal.provider.toLowerCase()}`
+                  : activeModal.provider === 'Google'
+                    ? 'np. nazwa konta Google'
+                    : `np. @uzytkownik_${activeModal.provider.toLowerCase()}`
               }
               className="mt-3 w-full rounded-lg border border-[#1E524D] bg-[#132322] px-3 py-2 text-xs text-[#ECF9F6] placeholder-[#6F9A95] focus:border-[#2EE6A6] focus:outline-none"
             />
