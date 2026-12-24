@@ -132,6 +132,17 @@
         "accept_offer",
         "sign_lease"
       ]
+    },
+    "licensingChat": {
+      "endpoint": "/api/ai/licensing-agent-chat",
+      "agents": [
+        "advertising",
+        "explainer",
+        "sales",
+        "legal",
+        "contract"
+      ],
+      "legalAgentUsesGroundedSearch": true
     }
   },
   "compliance": {
