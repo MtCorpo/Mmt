@@ -11,7 +11,7 @@ const agents:{id:Agent;name:string;hint:string;icon:React.ReactNode}[]=[
 ];
 const docs=['Regulamin Licencji','Umowa Partnerska Przedumowna','Protokół Odbioru Lokalu','Umowa Końcowa Licencyjna'];
 const formats=['Apteka medyczna','Cannabis Social Club','Cafejka / strefa CBD','Kiosk express','Wyspa w pasażu','Smartshop'];
-const download=(name:string,data:string,type='text/markdown')=>{const u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)};
+const download=(name:string,data:string,type='text/markdown')=>{const u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();window.setTimeout(()=>URL.revokeObjectURL(u),1000)};
 const route=(s:string):Agent=>/umow|dokument|odbior|regulamin|podpis/i.test(s)?'contract':/prawo|legal|konces|zezwol|thc|cbd|zakaz|jurysdykc/i.test(s)?'legal':/ile|cena|koszt|budżet|budzet|wycen|miasto|ofert/i.test(s)?'sales':/jak działa|jak dziala|różnic|roznic|metraż|metraz|czas|20%|80%/i.test(s)?'explainer':'advertising';
 export function LicensingAgentsView(){
  const [agent,setAgent]=useState<Agent>('advertising'),[draft,setDraft]=useState(''),[loading,setLoading]=useState(false),[msgs,setMsgs]=useState<{who:string;body:string}[]>([{who:'Router MMT',body:'Witaj w centrum licencji MMT. Pięciu agentów odpowiada przez serwer AI; agent prawny korzysta z wyszukiwania źródeł.'}]);
