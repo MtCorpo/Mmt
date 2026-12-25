@@ -69,7 +69,7 @@ export const LegalSalesChatWidget: React.FC<LegalSalesChatWidgetProps> = ({
   const [loading, setLoading] = useState(false);
   const [listening, setListening] = useState(false);
   const [ttsEnabled, setTtsEnabled] = useState(true);
-  const salesAgentBaseUrl = import.meta.env.VITE_MTC_SALES_AGENT_API_URL?.trim().replace(/\\/+$/, '');
+  const salesAgentBaseUrl = import.meta.env.VITE_MTC_SALES_AGENT_API_URL?.trim().replace(/\/+$/, '');
   const recRef = useRef<BrowserSpeechRecognition | null>(null);
 
   const speakText = (text: string, langCode = 'pl-PL') => {
