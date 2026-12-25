@@ -996,7 +996,7 @@ export const INITIAL_LICENSED_VENUES: PublishedLicensedVenue[] = [
     ],
     complianceNotes:
       'Model zero własnych lokali MMT. Wymagane zezwolenie farmaceutyczne GIF / odpowiednik krajowy po stronie Nabywcy. Automatyczne filtrowanie SKU wg kraju.',
-    gallery: ['/assets/venues/pharmacy_hub.jpg'],
+    gallery: ['./assets/venues/pharmacy_hub.jpg'],
     publishedTo: ['venue_gallery', 'marketplace_lokale_licencyjne', 'licensing_packages'],
     createdAt: '2026-12-24',
     licenseFeePln: 185000,
@@ -1033,7 +1033,7 @@ export const INITIAL_LICENSED_VENUES: PublishedLicensedVenue[] = [
     ],
     complianceNotes:
       'Wymagana lokalna koncesja gminna (np. Gedoogbeleid / regulacje NL/DE/CH). Zakaz sprzedaży alkoholu w strefie medycznej. 100% odpowiedzialności po stronie Nabywcy.',
-    gallery: ['/assets/venues/coffeeshop_lounge.jpg'],
+    gallery: ['./assets/venues/coffeeshop_lounge.jpg'],
     publishedTo: ['venue_gallery', 'marketplace_lokale_licencyjne', 'licensing_packages'],
     createdAt: '2026-12-24',
     licenseFeePln: 165000,
@@ -1070,7 +1070,7 @@ export const INITIAL_LICENSED_VENUES: PublishedLicensedVenue[] = [
     ],
     complianceNotes:
       'Najem powierzchni w galerii i lokalne zgody po stronie Nabywcy. Automatyczna blokada SKU THC — w sprzedaży legalne CBD, kosmetyki i akcesoria.',
-    gallery: ['/assets/venues/mall_island.jpg'],
+    gallery: ['./assets/venues/mall_island.jpg'],
     publishedTo: ['venue_gallery', 'marketplace_lokale_licencyjne', 'licensing_packages'],
     createdAt: '2026-12-24',
     licenseFeePln: 68000,
@@ -1107,7 +1107,7 @@ export const INITIAL_LICENSED_VENUES: PublishedLicensedVenue[] = [
     ],
     complianceNotes:
       'Zgoda na posadowienie modułu / pas drogowy i media leżą po stronie Nabywcy. Asortyment automatycznie filtrowany pod prawo kraju docelowego.',
-    gallery: ['/assets/venues/outdoor_kiosk.jpg'],
+    gallery: ['./assets/venues/outdoor_kiosk.jpg'],
     publishedTo: ['venue_gallery', 'marketplace_lokale_licencyjne', 'licensing_packages'],
     createdAt: '2026-12-24',
     licenseFeePln: 79000,
@@ -1144,7 +1144,7 @@ export const INITIAL_LICENSED_VENUES: PublishedLicensedVenue[] = [
     ],
     complianceNotes:
       'Projekt dostosowany pod KCanG (DE) / modele CSC (ES/MT/NL). Wariant BEZ towaru — 100% odpowiedzialności prawnej i stowarzyszeniowej po stronie Nabywcy.',
-    gallery: ['/assets/venues/csc_club.jpg'],
+    gallery: ['./assets/venues/csc_club.jpg'],
     publishedTo: ['venue_gallery', 'marketplace_lokale_licencyjne', 'licensing_packages'],
     createdAt: '2026-12-24',
     licenseFeePln: 149000,
@@ -1181,7 +1181,7 @@ export const INITIAL_LICENSED_VENUES: PublishedLicensedVenue[] = [
     ],
     complianceNotes:
       'Model zero własnych lokali MMT. Wymagane odpowiednie pozwolenia apteczne i farmaceuta odpowiedzialny po stronie Nabywcy licencji.',
-    gallery: ['/assets/venues/medical_dispensary.jpg'],
+    gallery: ['./assets/venues/medical_dispensary.jpg'],
     publishedTo: ['venue_gallery', 'marketplace_lokale_licencyjne', 'licensing_packages'],
     createdAt: '2026-12-24',
     licenseFeePln: 129000,
