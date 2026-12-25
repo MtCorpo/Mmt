@@ -222,7 +222,7 @@ export const WelcomeStartScreen: React.FC<WelcomeStartScreenProps> = ({
     <div className="relative flex min-h-screen w-full flex-col justify-between overflow-x-hidden bg-[#F2FBF6] text-[#0D2E20]">
       {/* Full-bleed luminous botanical medical backdrop */}
       <img
-        src="/assets/start/mmt_welcome_bg.jpg"
+        src="./assets/start/mmt_welcome_bg.jpg"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-95"
