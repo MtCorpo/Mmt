@@ -69,6 +69,7 @@ export const LegalSalesChatWidget: React.FC<LegalSalesChatWidgetProps> = ({
   const [loading, setLoading] = useState(false);
   const [listening, setListening] = useState(false);
   const [ttsEnabled, setTtsEnabled] = useState(true);
+  const salesAgentBaseUrl = import.meta.env.VITE_MTC_SALES_AGENT_API_URL?.trim().replace(/\/+$/, '');
   const recRef = useRef<BrowserSpeechRecognition | null>(null);
 
   const speakText = (text: string, langCode = 'pl-PL') => {
@@ -142,20 +143,33 @@ export const LegalSalesChatWidget: React.FC<LegalSalesChatWidgetProps> = ({
     // AGENT mode
     setMessages((prev) => [...prev, { role: 'user', text: prompt }]);
     try {
-      const res = await fetch('/api/admin-agent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          agentType: 'LEGAL_SALES',
-          prompt,
-          context: `Aktywny kraj użytkownika: ${countryName} (${countryCode}). Baza: 192 kraje. Model zero własnych lokali, brak przechowywania danych telemedycznych.`,
-          countryCode,
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { output?: string; error?: string };
+      const useExternalAgent = Boolean(salesAgentBaseUrl);
+      const res = await fetch(
+        useExternalAgent ? `${salesAgentBaseUrl}/api/chat` : '/api/admin-agent',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(
+            useExternalAgent
+              ? { message: prompt, countryCode, countryName }
+              : {
+                  agentType: 'LEGAL_SALES',
+                  prompt,
+                  context: `Aktywny kraj użytkownika: ${countryName} (${countryCode}). Baza: 192 kraje. Model zero własnych lokali, brak przechowywania danych telemedycznych.`,
+                  countryCode,
+                }
+          ),
+        }
+      );
+      const data = (await res.json().catch(() => ({}))) as {
+        output?: string;
+        reply?: string;
+        error?: string;
+      };
+      const agentReply = data.reply || data.output;
       const reply =
-        res.ok && data.output
-          ? data.output
+        res.ok && agentReply
+          ? agentReply
           : data.error || 'Nie udało się połączyć z agentem informacyjnym.';
       setMessages((prev) => [...prev, { role: 'agent', text: reply, ttsLang: 'pl-PL' }]);
       if (res.ok && data.output) speakText(reply, 'pl-PL');
