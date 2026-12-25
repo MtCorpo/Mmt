@@ -1,0 +1,14 @@
+{
+  "packageId": "MMT-FULL-100",
+  "tier": "FULL_100",
+  "brand": "MTC Grupa / Micro Med Therapeutics",
+  "operator": "Danoel Lesniak",
+  "contact": "mtcgrupa@hotmail.com",
+  "paymentShare": "80% balance (100% total)",
+  "status": "UNLOCKED_AFTER_FULL_PAYMENT",
+  "includes": [
+    "Umowa Końcowa Licencyjna (80% dopłaty)",
+    "Protokół Odbioru Lokalu",
+    "Spis Umeblowania i Wyposażenia (BOM)"
+  ]
+}

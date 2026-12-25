@@ -1,0 +1,18 @@
+{
+  "bomVersion": "2026.1",
+  "brand": "MTC Grupa / Micro Med Therapeutics",
+  "operator": "Danoel Lesniak",
+  "contact": "mtcgrupa@hotmail.com",
+  "standardFurniture": [
+    { "item": "Lada ekspozycyjno-obsługowa z bezpiecznym przeszkleniem", "qty": 1 },
+    { "item": "Regały ekspozycyjne zamykane (wersja CBD / akcesoria)", "qty": 3 },
+    { "item": "Szafa magazynowa z kontrolą dostępu", "qty": 1 },
+    { "item": "Stolik konsultacyjny / strefa obsługi klienta", "qty": 2 }
+  ],
+  "standardEquipment": [
+    { "item": "Czytnik weryfikacji wieku 18+ / 21+ (NFC / QR)", "qty": 1 },
+    { "item": "Terminal POS z modułem blokady SKU per kraj", "qty": 1 },
+    { "item": "System wentylacji i filtracji powietrza HEPA + węgiel aktywny", "qty": 1 },
+    { "item": "Skaner kodów QR partii i rejestrator temperatury", "qty": 1 }
+  ]
+}

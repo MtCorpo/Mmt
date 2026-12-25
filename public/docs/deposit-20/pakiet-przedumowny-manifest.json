@@ -1,0 +1,14 @@
+{
+  "packageId": "MMT-DEP-20",
+  "tier": "DEPOSIT_20",
+  "brand": "MTC Grupa / Micro Med Therapeutics",
+  "operator": "Danoel Lesniak",
+  "contact": "mtcgrupa@hotmail.com",
+  "paymentShare": "20%",
+  "status": "UNLOCKED_AFTER_DEPOSIT",
+  "includes": [
+    "Umowa Partnerska Przedumowna (20%)",
+    "Harmonogram Adaptacji i Checklisty",
+    "Wstępna weryfikacja kraju docelowego (baza 192 krajów)"
+  ]
+}
