@@ -40,6 +40,7 @@ export interface UiCopy {
     left: string;
     right: string;
     sidebarNote: string;
+    contactNote: string;
   };
   viewHeaders: {
     analyticsTitle: string;
@@ -172,6 +173,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'System wielojęzyczny · Dane regulacyjne mają charakter informacyjny · RODO',
       sidebarNote: 'Separacja projektowa MMT. System niezależny — bez własnych placówek i aptek.',
+      contactNote:
+        'Kontakt w Twoim języku przez profil projektu z translatorem wiadomości i rozmów — główne miejsce rozmów: MTC Work & Crew. Sprawy wymagające decyzji człowieka eskalujemy do obsługi MTC; obsługa nie udziela porad medycznych.',
     },
     viewHeaders: {
       analyticsTitle: 'Centrum Analityki Operacyjnej · Teleporady, Zamówienia i Flota',
@@ -284,6 +287,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'Multilingual platform · Informational regulatory data · GDPR compliant',
       sidebarNote: 'Project separation MMT. Independent system — no company-owned clinics or pharmacies.',
+      contactNote:
+        'Contact in your language via the project profile with a message and conversation translator — main place for conversations: MTC Work & Crew. Matters requiring a human decision are escalated to MTC support; support does not provide medical advice.',
     },
     viewHeaders: {
       analyticsTitle: 'Operational Analytics · Teleconsultations, Marketplace Orders & Fleet',
@@ -396,6 +401,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'Mehrsprachige Plattform · Rechtshinweise unverbindlich · DSGVO',
       sidebarNote: 'Projekttrennung MMT. Unabhängiges System — keine eigenen Kliniken oder Apotheken.',
+      contactNote:
+        'Kontakt in Ihrer Sprache über das Projektprofil mit Nachrichten- und Gesprächsübersetzer — Hauptort der Gespräche: MTC Work & Crew. Angelegenheiten, die eine menschliche Entscheidung erfordern, werden an den MTC-Support eskaliert; der Support erteilt keine medizinische Beratung.',
     },
     viewHeaders: {
       analyticsTitle: 'Betriebsanalytik · Telekonsultationen, Marktplatz & Fahrzeugflotte',
@@ -508,6 +515,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'Plataforma multilingüe · Datos regulatorios informativos · RGPD',
       sidebarNote: 'Separación MMT. Sistema independiente sin clínicas ni farmacias propias.',
+      contactNote:
+        'Contacto en tu idioma a través del perfil del proyecto con traductor de mensajes y conversaciones — lugar principal de conversación: MTC Work & Crew. Los asuntos que requieren decisión humana se escalan al soporte de MTC; el soporte no ofrece consejo médico.',
     },
     viewHeaders: {
       analyticsTitle: 'Analítica Operativa · Teleconsultas, Pedidos y Flota por Jurisdicción',
@@ -620,6 +629,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'Vícejazyčná platforma · Informativní regulační data · GDPR',
       sidebarNote: 'Projektové oddělení MMT. Nezávislý systém bez vlastních klinik a lékáren.',
+      contactNote:
+        'Kontakt ve vašem jazyce přes profil projektu s překladačem zpráv a hovorů — hlavní místo rozhovorů: MTC Work & Crew. Záležitosti vyžadující lidské rozhodnutí eskalujeme na podporu MTC; podpora neposkytuje lékařské rady.',
     },
     viewHeaders: {
       analyticsTitle: 'Provozní analytika · Telekonzultace, objednávky a flotila podle jurisdikcí',
@@ -732,6 +743,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'Meertalig platform · Informatieve regelgeving · AVG / GDPR',
       sidebarNote: 'Projectscheiding MMT. Onafhankelijk systeem zonder eigen klinieken of apotheken.',
+      contactNote:
+        'Contact in uw taal via het projectprofiel met een vertaler voor berichten en gesprekken — belangrijkste gespreksplek: MTC Work & Crew. Zaken die een menselijke beslissing vereisen, worden geëscaleerd naar MTC-support; support geeft geen medisch advies.',
     },
     viewHeaders: {
       analyticsTitle: 'Operationele Analyse · Teleconsultaties, Bestellingen & Voertuigvloot',
@@ -799,6 +812,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'Flerspråklig plattform · Informative regelverksdata · GDPR',
       sidebarNote: 'Prosjektseparasjon MMT. Uavhengig programvare uten egne klinikker eller apotek.',
+      contactNote:
+        'Kontakt på ditt språk via prosjektprofilen med oversetter for meldinger og samtaler — hovedsted for samtaler: MTC Work & Crew. Saker som krever en menneskelig beslutning, eskaleres til MTC-support; support gir ikke medisinske råd.',
     },
     viewHeaders: {
       analyticsTitle: 'Driftsanalyse · Telekonsultasjoner, Markedsplassordre & Flåtefordeling',
@@ -866,6 +881,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'Plateforme multilingue · Données réglementaires informatives · RGPD',
       sidebarNote: 'Séparation MMT. Logiciel indépendant sans cliniques ni pharmacies propres.',
+      contactNote:
+        'Contact dans votre langue via le profil du projet avec un traducteur de messages et de conversations — lieu principal des conversations : MTC Work & Crew. Les questions nécessitant une décision humaine sont escaladées au support MTC ; le support ne fournit pas de conseils médicaux.',
     },
     viewHeaders: {
       analyticsTitle: 'Analytique Opérationnelle · Téléconsultations, Commandes & Flotte',
@@ -933,6 +950,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'منصة متعددة اللغات · البيانات التنظيمية للإرشاد فقط · GDPR',
       sidebarNote: 'نظام برمجي مستقل بالكامل دون عيادات أو صيدليات مملوكة.',
+      contactNote:
+        'تواصل بلغتك عبر ملف المشروع مع مترجم للرسائل والمحادثات — المكان الرئيسي للمحادثات: MTC Work & Crew. تُصعَّد الأمور التي تتطلب قرارًا بشريًا إلى دعم MTC؛ لا يقدم الدعم استشارات طبية.',
     },
     viewHeaders: {
       analyticsTitle: 'لوحة التحليلات التشغيلية · الاستشارات اليومية والطلبات والأسطول',
@@ -1000,6 +1019,8 @@ export const TRANSLATIONS: Record<LanguageCode, UiCopy> = {
       left: 'Miro Med Therapeticus (MMT) · Holding MTC / MicroTechCorp',
       right: 'Багатомовна платформа · Інформаційні регуляторні дані · GDPR',
       sidebarNote: 'Незалежне програмне забезпечення MMT без власних клінік та аптек.',
+      contactNote:
+        'Контакт вашою мовою через профіль проєкту з перекладачем повідомлень і розмов — головне місце розмов: MTC Work & Crew. Питання, що потребують людського рішення, ескалюємо до підтримки MTC; підтримка не надає медичних порад.',
     },
     viewHeaders: {
       analyticsTitle: 'Операційна аналітика · Телеконсультації, замовлення та флот за країнами',

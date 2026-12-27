@@ -403,6 +403,24 @@ export const WelcomeStartScreen: React.FC<WelcomeStartScreenProps> = ({
               {isEn ? 'Privacy Policy' : 'Polityka prywatności'}
             </button>
           </div>
+          <div className="mt-0.5">
+            MTC MicroTechCorpo · tel.{' '}
+            <a href={MTC_BRAND_CONFIG.phoneHref} className="underline hover:text-[#0F5A38]">
+              {MTC_BRAND_CONFIG.phone} (PL)
+            </a>{' '}
+            ·{' '}
+            <a
+              href={`mailto:${MTC_BRAND_CONFIG.contact}`}
+              className="underline hover:text-[#0F5A38]"
+            >
+              {MTC_BRAND_CONFIG.contact}
+            </a>
+          </div>
+          <div className="mt-0.5 max-w-xl">
+            {isEn
+              ? 'Contact in your language via the project profile with a message and conversation translator — main place for conversations: MTC Work & Crew. Matters requiring a human decision are escalated to MTC support; support does not provide medical advice.'
+              : 'Kontakt w Twoim języku przez profil projektu z translatorem wiadomości i rozmów — główne miejsce rozmów: MTC Work & Crew. Sprawy wymagające decyzji człowieka eskalujemy do obsługi MTC; obsługa nie udziela porad medycznych.'}
+          </div>
           <div className="mt-0.5 font-mono text-[10px] text-[#4C7362]">
             v1.4.0 · EU Standard
           </div>

@@ -83,6 +83,7 @@ import {
 import {
   applyPricingRulesToVenue,
   DEFAULT_PRICING_RULES,
+  MTC_BRAND_CONFIG,
   INITIAL_LICENSED_VENUES,
   type ExtendedMarketplaceItem,
   type MarketplaceTabId,
@@ -2087,6 +2088,22 @@ export function App() {
             <div className="mx-auto flex max-w-[1440px] flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <span>{t.footer.left} · Licencja cyfrowa: 0 EUR (odpowiedzialność podmiotu)</span>
               <span>{t.footer.right}</span>
+            </div>
+            <div className="mx-auto mt-1 flex max-w-[1440px] flex-col gap-1">
+              <span>
+                MTC MicroTechCorpo · tel.{' '}
+                <a href={MTC_BRAND_CONFIG.phoneHref} className="underline hover:text-[#9EC2BD]">
+                  {MTC_BRAND_CONFIG.phone} (PL)
+                </a>{' '}
+                ·{' '}
+                <a
+                  href={`mailto:${MTC_BRAND_CONFIG.contact}`}
+                  className="underline hover:text-[#9EC2BD]"
+                >
+                  {MTC_BRAND_CONFIG.contact}
+                </a>
+              </span>
+              <span>{t.footer.contactNote}</span>
             </div>
           </footer>
         </div>

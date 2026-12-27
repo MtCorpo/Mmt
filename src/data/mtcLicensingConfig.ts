@@ -5,6 +5,9 @@ export const MTC_BRAND_CONFIG = {
   brand: 'MTC Grupa / Micro Med Therapeutics',
   operator: 'Daniel Leśniak',
   contact: 'mtcgrupa@hotmail.com',
+  // Numer kontaktowy MTC (PL), decyzja Mikro 2026-12-27.
+  phone: '663551361',
+  phoneHref: 'tel:+48663551361',
   databaseCountriesCount: 192,
 } as const;
 
