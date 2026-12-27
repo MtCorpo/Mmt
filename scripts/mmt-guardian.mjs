@@ -52,7 +52,11 @@ for (const file of sourceFiles) {
 }
 for (const ref of assetRefs) {
   const clean = ref.replace(/^assets\//, '');
-  if (!fs.existsSync(path.join(PUBLIC, 'assets', clean))) fail('Brak grafiki: public/' + ref);
+  // Grafiki mogą żyć w public/assets (serwowane 1:1) albo w src/assets
+  // (importowane przez Vite i bundlowane do dist). Oba miejsca są poprawne.
+  const inPublic = fs.existsSync(path.join(PUBLIC, 'assets', clean));
+  const inSrc = fs.existsSync(path.join(ROOT, 'src', 'assets', clean));
+  if (!inPublic && !inSrc) fail('Brak grafiki: public/' + ref + ' ani src/' + ref);
 }
 console.log('Sprawdzono odwołania do grafik:', assetRefs.size);
 

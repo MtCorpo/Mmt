@@ -158,7 +158,7 @@ export const GpsDigitalOverlayHud: React.FC<GpsDigitalOverlayHudProps> = ({
         <div className="relative overflow-hidden rounded-xl border border-[#2EE6A6]/50 bg-[#031317] lg:col-span-5">
           <div className="relative h-64 w-full overflow-hidden sm:h-72">
             <img
-              src="/assets/aistudio/lv_0_20261224005543_1d17f660.jpg"
+              src="./assets/aistudio/1797870498118_0ff01399.jpg"
               alt="Cyfrowa nakładka GPS AR z trasą nawigacji w czasie rzeczywistym"
               className={`h-full w-full object-cover object-center transition-all duration-300 ${
                 hudEnabled ? 'opacity-95' : 'opacity-40 grayscale'
