@@ -31,6 +31,7 @@ import {
 } from '../data/mtcLicensingConfig';
 import { type PartnerStockItem } from '../data/adminAccess';
 import { ASSET_PHARMACY_INTERIOR, ASSET_WHITE_EV_VAN } from '../data/extendedData';
+import { publicAsset } from '../pagesAsset';
 import { analyzeVenueImages, type UploadedVenueImage } from '../services/aiVisionVenueAnalyzer';
 import type { AppTab, CountryCannabisProfile, ProductCategory } from '../types/mmt';
 import { AdminAgentsPanel } from './AdminAgentsPanel';
@@ -754,7 +755,7 @@ export const AdminPanelView: React.FC<AdminPanelViewProps> = ({
                     </div>
                     {isOpen ? (
                       <a
-                        href={doc.path}
+                        href={publicAsset(doc.path)}
                         download
                         className="inline-flex shrink-0 items-center gap-1 font-mono text-[10.5px] font-semibold text-[#34E8B4] hover:underline"
                       >

@@ -7,6 +7,13 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     base: './',
+    build: {
+      rollupOptions: {
+        // Entry to app.html, bo root index.html jest przekierowaniem do
+        // committed dist/app.html (GitHub Pages z gałęzi, jak Dcd/MtcWork).
+        input: {index: path.resolve(__dirname, 'app.html')},
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -25,6 +32,12 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          // Kopia entry jako index.html, żeby artefakt workflow Pages
+          // (korzeń dist) też otwierał aplikację, nie tylko dist/app.html.
+          const distApp = path.join(distDir, 'app.html');
+          if (fs.existsSync(distApp)) {
+            fs.copyFileSync(distApp, path.join(distDir, 'index.html'));
           }
         },
       },

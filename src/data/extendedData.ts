@@ -1,6 +1,7 @@
-import imgWhiteEvVan from '../assets/images/white_ev_medical_van_1796402414779.jpg';
-import imgPharmacyInterior from '../assets/images/cannabis_pharmacy_interior_1796402415623.jpg';
-import imgDoctorVideo from '../assets/images/doctor_video_portrait_1796402416882.jpg';
+import { srcAsset } from '../pagesAsset';
+const imgWhiteEvVan = srcAsset('assets/images/white_ev_medical_van_1796402414779.jpg');
+const imgPharmacyInterior = srcAsset('assets/images/cannabis_pharmacy_interior_1796402415623.jpg');
+const imgDoctorVideo = srcAsset('assets/images/doctor_video_portrait_1796402416882.jpg');
 import { COUNTRY_CANNABIS_PROFILES } from './mmtData';
 import type {
   ClinicianProfile,

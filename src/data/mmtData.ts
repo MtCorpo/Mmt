@@ -1,9 +1,10 @@
-import imgMedicalJar from '../assets/images/medical_cannabis_jar_1796400212418.jpg';
-import imgCbdBottle from '../assets/images/cbd_dropper_bottle_1796400213490.jpg';
-import imgGummiesBox from '../assets/images/botanical_gummies_box_1796400214914.jpg';
-import imgHempBalm from '../assets/images/hemp_recovery_balm_1796400216710.jpg';
-import imgWearHoodie from '../assets/images/cannabis_wear_hoodie_1796400216998.jpg';
-import imgColdchainKit from '../assets/images/coldchain_medical_kit_1796400216570.jpg';
+import { srcAsset } from '../pagesAsset';
+const imgMedicalJar = srcAsset('assets/images/medical_cannabis_jar_1796400212418.jpg');
+const imgCbdBottle = srcAsset('assets/images/cbd_dropper_bottle_1796400213490.jpg');
+const imgGummiesBox = srcAsset('assets/images/botanical_gummies_box_1796400214914.jpg');
+const imgHempBalm = srcAsset('assets/images/hemp_recovery_balm_1796400216710.jpg');
+const imgWearHoodie = srcAsset('assets/images/cannabis_wear_hoodie_1796400216998.jpg');
+const imgColdchainKit = srcAsset('assets/images/coldchain_medical_kit_1796400216570.jpg');
 import type {
   ClinicalInteractionResult,
   CountryCannabisProfile,

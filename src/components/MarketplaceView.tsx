@@ -49,6 +49,7 @@ import {
 import { EXCLUSIVE_PHARMACY_OFFERS } from '../data/escrowBillingConfig';
 import { formatMoneyFromPln } from '../data/globalizationData';
 import { ALL_COUNTRIES, MARKETPLACE_CATALOG } from '../data/mmtData';
+import { publicAsset } from '../pagesAsset';
 import { getWorldMedicalServiceRates } from '../data/world192Countries';
 import type {
   CountryCannabisProfile,
@@ -1500,7 +1501,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                           </span>
                           {isUnlocked ? (
                             <a
-                              href={doc.path}
+                              href={publicAsset(doc.path)}
                               download
                               className="inline-flex shrink-0 items-center gap-1 rounded bg-[#0F5A38] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#0B452B]"
                             >
